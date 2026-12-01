@@ -181,6 +181,13 @@ h2 {
   font-weight: 600;
 }
 
+.bloque h4 {
+  margin: 16px 0 6px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
 .bloque p {
   margin: 0 0 10px;
   color: var(--muted);
@@ -188,7 +195,8 @@ h2 {
 
 .bloque p:last-child,
 .bloque ul:last-child,
-.bloque ol:last-child {
+.bloque ol:last-child,
+.bloque .tabla:last-child {
   margin-bottom: 0;
 }
 
