@@ -58,7 +58,7 @@ El sitio documenta los conceptos clave, fórmulas, metodologías y ejercicios re
 
 ```text
 ├── index.html        # Estructura HTML semántica del portafolio
-├── styles.css        # Hoja de estilos (Paleta Kemuri Koke, tipografía IBM Plex Mono, diseño responsive)
+├── styles.css        # Hoja de estilos (tipografía IBM Plex Mono, diseño responsive)
 ├── scripts.js        # Objeto de datos (CONTENIDO), renderizador dinámico y visor modal
 ├── imagenes/
 │   ├── a/            # Capturas de resoluciones en Excel / Solver para Unidad 2
