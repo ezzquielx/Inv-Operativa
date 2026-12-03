@@ -695,16 +695,45 @@ const CONTENIDO = {
     });
   }
 
-  // 2. Cargar Índice y Actividades
+  // 2. Cargar Índice y Actividades (plegables)
   const indice = $("indice");
   const main = $("actividades");
+  const unidadesCtrl = {};
+
+  if (main) {
+    const barra = document.createElement("div");
+    barra.className = "actividades-barra";
+
+    const btnExpandir = document.createElement("button");
+    btnExpandir.type = "button";
+    btnExpandir.className = "actividad-accion";
+    btnExpandir.textContent = "+ Expandir todas";
+    btnExpandir.onclick = () => {
+      Object.values(unidadesCtrl).forEach((u) => u.setOpen(true));
+    };
+
+    const btnContraer = document.createElement("button");
+    btnContraer.type = "button";
+    btnContraer.className = "actividad-accion";
+    btnContraer.textContent = "− Contraer todas";
+    btnContraer.onclick = () => {
+      Object.values(unidadesCtrl).forEach((u) => u.setOpen(false));
+    };
+
+    barra.appendChild(btnExpandir);
+    barra.appendChild(btnContraer);
+    main.appendChild(barra);
+  }
 
   CONTENIDO.actividades.forEach((act) => {
-    // Enlace en el nav
+    // Enlace en el nav (al hacer clic despliega la unidad)
     if (indice) {
       const a = document.createElement("a");
       a.href = `#${act.id}`;
       a.textContent = `${act.numero} · ${act.titulo}`;
+      a.onclick = () => {
+        if (unidadesCtrl[act.id]) unidadesCtrl[act.id].setOpen(true);
+      };
       indice.appendChild(a);
     }
 
@@ -714,24 +743,36 @@ const CONTENIDO = {
       sec.className = "actividad";
       sec.id = act.id;
 
-      // Cabecera de la actividad
-      const head = document.createElement("div");
-      head.className = "actividad-head";
-      head.innerHTML = `
-        <div>
-          <p class="eyebrow">Actividad ${act.numero}</p>
-          <h2>${act.titulo}</h2>
+      const cuerpoId = `${act.id}-cuerpo`;
+
+      // Cabecera desplegable de la actividad
+      const toggle = document.createElement("button");
+      toggle.type = "button";
+      toggle.className = "actividad-toggle";
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.setAttribute("aria-controls", cuerpoId);
+      toggle.innerHTML = `
+        <div class="actividad-head">
+          <div>
+            <p class="eyebrow">Actividad ${act.numero}</p>
+            <h2>${act.titulo}</h2>
+          </div>
+          <span class="unidad-tag">${act.unidad} · <span class="actividad-estado">+</span></span>
         </div>
-        <span class="unidad-tag">${act.unidad}</span>
       `;
-      sec.appendChild(head);
+      sec.appendChild(toggle);
+
+      const cuerpo = document.createElement("div");
+      cuerpo.className = "actividad-cuerpo";
+      cuerpo.id = cuerpoId;
+      cuerpo.hidden = true;
 
       // Intro
       if (act.intro) {
         const introP = document.createElement("p");
         introP.className = "intro";
         introP.textContent = act.intro;
-        sec.appendChild(introP);
+        cuerpo.appendChild(introP);
       }
 
       // Bloques de contenido
@@ -740,7 +781,7 @@ const CONTENIDO = {
           const divB = document.createElement("div");
           divB.className = "bloque";
           divB.innerHTML = `<h3>${b.titulo}</h3>${b.html}`;
-          sec.appendChild(divB);
+          cuerpo.appendChild(divB);
         });
       }
 
@@ -777,12 +818,31 @@ const CONTENIDO = {
         });
 
         divGal.appendChild(gal);
-        sec.appendChild(divGal);
+        cuerpo.appendChild(divGal);
       }
 
+      sec.appendChild(cuerpo);
       main.appendChild(sec);
+
+      const estadoEl = toggle.querySelector(".actividad-estado");
+      const setOpen = (open) => {
+        toggle.setAttribute("aria-expanded", String(open));
+        cuerpo.hidden = !open;
+        sec.classList.toggle("abierta", open);
+        if (estadoEl) estadoEl.textContent = open ? "−" : "+";
+      };
+
+      toggle.onclick = () => setOpen(cuerpo.hidden);
+      unidadesCtrl[act.id] = { setOpen };
     }
   });
+
+  function abrirDesdeHash() {
+    const id = window.location.hash.replace(/^#/, "");
+    if (id && unidadesCtrl[id]) unidadesCtrl[id].setOpen(true);
+  }
+  abrirDesdeHash();
+  window.addEventListener("hashchange", abrirDesdeHash);
 
   // 2b. Renderizar gráficos y ejercicios de ejercicios.py en Unidad 2
   renderEjerciciosPy("u2-ejercicios-py");
