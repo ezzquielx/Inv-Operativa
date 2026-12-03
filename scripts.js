@@ -95,7 +95,7 @@ const CONTENIDO = {
       numero: "02",
       titulo: "U2 – Programación Lineal",
       unidad: "Unidad 2",
-      intro: "Concepto y supuestos de programación lineal, formulación de problemas, método gráfico y casos especiales, método simplex, análisis de sensibilidad y dualidad, aplicaciones en sistemas informáticos, cuadro resumen, preguntas de repaso y ejercicios resueltos.",
+      intro: "Concepto y supuestos de programación lineal, formulación de problemas, método gráfico y casos especiales, método simplex, análisis de sensibilidad y dualidad, aplicaciones en sistemas informáticos, cuadro resumen, preguntas de repaso, presentación del caso Wyndor Glass (PDF) y ejercicios resueltos con gráficos en Python (ejercicios.py).",
       bloques: [
         {
           titulo: "1. Qué es la programación lineal",
@@ -471,6 +471,49 @@ const CONTENIDO = {
   </table>
 </div>
 <p class="nota">En el problema de transporte con camiones, la solución A = 30 necesitaría 30 conductores y solo hay 20, por eso el óptimo factible es A = 20. En la dieta, la combinación (0, 20) no alcanza la vitamina C, por eso el óptimo es (12, 14).</p>`
+        },
+        {
+          titulo: "10. Presentación paso a paso: Caso Wyndor Glass Co. (PDF)",
+          html: `<p>Material de diapositivas con el desarrollo gráfico completo del <strong>Caso Wyndor Glass Co.</strong> (16 páginas): planteo de la empresa con 3 plantas y 2 nuevos productos (puertas y ventanas), formulación matemática y resolución en 6 pasos.</p>
+<div class="tabla">
+  <table>
+    <thead>
+      <tr><th>Planta</th><th>Tiempo Puertas (h/u)</th><th>Tiempo Ventanas (h/u)</th><th>Tiempo disponible/semana</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Planta 1 (marcos de aluminio)</td><td class="num">1</td><td class="num">0</td><td class="num">4 h</td></tr>
+      <tr><td>Planta 2 (marcos de madera)</td><td class="num">0</td><td class="num">2</td><td class="num">12 h</td></tr>
+      <tr><td>Planta 3 (vidrio y ensamble)</td><td class="num">3</td><td class="num">2</td><td class="num">18 h</td></tr>
+      <tr><td><strong>Ganancia unitaria</strong></td><td class="num"><strong>$300</strong></td><td class="num"><strong>$500</strong></td><td></td></tr>
+    </tbody>
+  </table>
+</div>
+<code class="formula">Max Z = 300P + 500V &nbsp; sujeto a &nbsp; P ≤ 4 &nbsp;;&nbsp; 2V ≤ 12 &nbsp;;&nbsp; 3P + 2V ≤ 18 &nbsp;;&nbsp; P, V ≥ 0</code>
+<ol>
+  <li><strong>Paso 1 (Intersecciones con ejes):</strong> 3P + 2V = 18 corta en (0, 9) y (6, 0); P = 4 es vertical; 2V = 12 da V = 6 horizontal.</li>
+  <li><strong>Paso 2 (Graficar restricciones):</strong> trazar las tres rectas en el primer cuadrante (P, V ≥ 0).</li>
+  <li><strong>Paso 3 (Región factible):</strong> polígono debajo de todas las restricciones.</li>
+  <li><strong>Paso 4 (Vértices factibles):</strong> (0, 0), (0, 6), (2, 6), (4, 3) y (4, 0).</li>
+  <li><strong>Paso 5 (Evaluar Z = 300P + 500V):</strong> (0, 0) → $0; (0, 6) → $3.000; (2, 6) → $3.600; (4, 3) → $2.700; (4, 0) → $1.200.</li>
+  <li><strong>Paso 6 (Elegir óptimo):</strong> trazar la recta de ganancia máxima 300P + 500V = 3.600. <strong>Respuesta:</strong> producir <strong>2 puertas y 6 ventanas</strong> para una ganancia máxima de <strong>$3.600</strong>.</li>
+</ol>
+<div class="archivo-acciones">
+  <a class="btn-enlace" href="assets/programacion-lineal-wyndor-glass.pdf" target="_blank" rel="noopener">Abrir PDF en nueva pestaña</a>
+  <a class="btn-enlace" href="assets/programacion-lineal-wyndor-glass.pdf" download>Descargar PDF</a>
+</div>
+<details class="visor-pdf">
+  <summary>Ver presentación (16 diapositivas) en la página</summary>
+  <iframe src="assets/programacion-lineal-wyndor-glass.pdf" title="Presentación - Caso Wyndor Glass Co." loading="lazy"></iframe>
+</details>`
+        },
+        {
+          titulo: "11. Resolución gráfica en Python (ejercicios.py)",
+          html: `<p>Visualización de todos los modelos de <a href="assets/ejercicios.py" target="_blank" rel="noopener">assets/ejercicios.py</a>: el análisis completo del caso <strong>Wyndor Glass Co.</strong> (curvas de nivel 2D, superficie 3D y Tasa Marginal de Sustitución con <code>pulp</code>) y los <strong>10 ejercicios</strong> resueltos gráficamente (región factible, restricciones, vértices, solución óptima y código Python).</p>
+<div class="archivo-acciones">
+  <a class="btn-enlace" href="assets/ejercicios.py" target="_blank" rel="noopener">Abrir ejercicios.py</a>
+  <a class="btn-enlace" href="assets/ejercicios.py" download>Descargar ejercicios.py</a>
+</div>
+<div id="u2-ejercicios-py"></div>`
         }
       ],
       imagenes: [
@@ -741,6 +784,9 @@ const CONTENIDO = {
     }
   });
 
+  // 2b. Renderizar gráficos y ejercicios de ejercicios.py en Unidad 2
+  renderEjerciciosPy("u2-ejercicios-py");
+
   // 3. Pie de página
   if ($("pie")) $("pie").textContent = CONTENIDO.pie;
 
@@ -775,4 +821,726 @@ const CONTENIDO = {
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && visor && !visor.hidden) cerrarVisor();
   });
+
+  /* ===================================================================
+     GRÁFICOS SVG DE PROGRAMACIÓN LINEAL (ejercicios.py)
+     =================================================================== */
+  function escHtml(s) {
+    return String(s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+  }
+
+  function estrellaPoints(cx, cy, rOut, rIn) {
+    const pts = [];
+    for (let i = 0; i < 10; i++) {
+      const ang = -Math.PI / 2 + (i * Math.PI) / 5;
+      const r = i % 2 === 0 ? rOut : rIn;
+      pts.push(`${(cx + r * Math.cos(ang)).toFixed(1)},${(cy + r * Math.sin(ang)).toFixed(1)}`);
+    }
+    return pts.join(" ");
+  }
+
+  function renderGraficoPL2D(id, g) {
+    const W = 640;
+    const H = 410;
+    const padL = 64;
+    const padR = 24;
+    const padT = 36;
+    const padB = 52;
+    const pW = W - padL - padR;
+    const pH = H - padT - padB;
+
+    const sx = (x) => padL + ((x - g.xMin) / (g.xMax - g.xMin)) * pW;
+    const sy = (y) => padT + (1 - (y - g.yMin) / (g.yMax - g.yMin)) * pH;
+    const clipId = `clip-${id}`;
+
+    let svg = `<svg class="ej-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${escHtml(g.titulo)}">`;
+    svg += `<defs><clipPath id="${clipId}"><rect x="${padL}" y="${padT}" width="${pW}" height="${pH}"/></clipPath></defs>`;
+
+    // Título del gráfico
+    svg += `<text x="${padL + pW / 2}" y="22" text-anchor="middle" fill="var(--fg)" font-size="13" font-weight="600">${escHtml(g.titulo)}</text>`;
+
+    // Grilla y ticks X
+    g.xTicks.forEach((tx) => {
+      const px = sx(tx);
+      svg += `<line x1="${px.toFixed(1)}" y1="${padT}" x2="${px.toFixed(1)}" y2="${padT + pH}" stroke="var(--line)" stroke-opacity="0.45" stroke-width="1"/>`;
+      svg += `<text x="${px.toFixed(1)}" y="${padT + pH + 17}" text-anchor="middle" fill="var(--muted)" font-size="11">${tx}</text>`;
+    });
+
+    // Grilla y ticks Y
+    g.yTicks.forEach((ty) => {
+      const py = sy(ty);
+      svg += `<line x1="${padL}" y1="${py.toFixed(1)}" x2="${padL + pW}" y2="${py.toFixed(1)}" stroke="var(--line)" stroke-opacity="0.45" stroke-width="1"/>`;
+      svg += `<text x="${padL - 8}" y="${(py + 4).toFixed(1)}" text-anchor="end" fill="var(--muted)" font-size="11">${ty}</text>`;
+    });
+
+    // Elementos recortados al área de trazado
+    svg += `<g clip-path="url(#${clipId})">`;
+
+    // Región factible
+    if (g.region && g.region.length >= 3) {
+      const pts = g.region.map(([x, y]) => `${sx(x).toFixed(1)},${sy(y).toFixed(1)}`).join(" ");
+      svg += `<polygon points="${pts}" fill="${g.regionColor || "rgba(139,163,126,0.28)"}" stroke="none"/>`;
+      if (g.regionLabelPos) {
+        const [rx, ry] = g.regionLabelPos;
+        svg += `<text x="${sx(rx).toFixed(1)}" y="${sy(ry).toFixed(1)}" text-anchor="middle" fill="var(--fg)" fill-opacity="0.82" font-size="11.5" font-weight="600">Región factible</text>`;
+      }
+    }
+
+    // Curvas de nivel (opcional)
+    if (g.curvasNivel) {
+      g.curvasNivel.forEach((c) => {
+        const [x1, y1] = c.p1;
+        const [x2, y2] = c.p2;
+        const dash = c.dash ? ` stroke-dasharray="${c.dash}"` : "";
+        svg += `<line x1="${sx(x1).toFixed(1)}" y1="${sy(y1).toFixed(1)}" x2="${sx(x2).toFixed(1)}" y2="${sy(y2).toFixed(1)}" stroke="${c.color}" stroke-width="${c.width || 1.5}" stroke-opacity="${c.opacity || 0.85}"${dash}/>`;
+      });
+    }
+
+    // Restricciones
+    g.rectas.forEach((r) => {
+      const [x1, y1] = r.p1;
+      const [x2, y2] = r.p2;
+      const dash = r.dash ? ` stroke-dasharray="${r.dash}"` : "";
+      svg += `<line x1="${sx(x1).toFixed(1)}" y1="${sy(y1).toFixed(1)}" x2="${sx(x2).toFixed(1)}" y2="${sy(y2).toFixed(1)}" stroke="${r.color}" stroke-width="${r.width || 2.2}"${dash}/>`;
+    });
+
+    // Vértices
+    if (g.vertices) {
+      g.vertices.forEach((v) => {
+        const vx = sx(v.x);
+        const vy = sy(v.y);
+        if (v.infeasible) {
+          svg += `<circle cx="${vx.toFixed(1)}" cy="${vy.toFixed(1)}" r="4.5" fill="none" stroke="#e06c75" stroke-width="1.8"/>`;
+        } else {
+          svg += `<circle cx="${vx.toFixed(1)}" cy="${vy.toFixed(1)}" r="4.5" fill="#e06c75" stroke="var(--inset)" stroke-width="1.2"/>`;
+        }
+      });
+    }
+
+    // Punto adicional destacado (p.ej. óptimo factible cuando el script evalúa otro vértice)
+    if (g.extraPunto) {
+      const ex = sx(g.extraPunto.x);
+      const ey = sy(g.extraPunto.y);
+      svg += `<circle cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" r="6" fill="none" stroke="#98c379" stroke-width="2.2"/>`;
+      const anchor = ex > padL + pW * 0.58 ? "end" : "start";
+      const dx = anchor === "end" ? -10 : 10;
+      const dy = ey < padT + 34 ? 16 : -10;
+      svg += `<text x="${(ex + dx).toFixed(1)}" y="${(ey + dy).toFixed(1)}" text-anchor="${anchor}" fill="#98c379" font-size="11" font-weight="600">${escHtml(g.extraPunto.label)}</text>`;
+    }
+
+    // Punto óptimo (estrella)
+    if (g.optimo) {
+      const ox = sx(g.optimo.x);
+      const oy = sy(g.optimo.y);
+      svg += `<polygon points="${estrellaPoints(ox, oy, 9.5, 4.3)}" fill="#e5c07b" stroke="#242120" stroke-width="1.3"/>`;
+      const anchor = ox > padL + pW * 0.55 ? "end" : "start";
+      const dx = anchor === "end" ? -12 : 12;
+      const dy = oy < padT + 36 ? 18 : -11;
+      const lx = Math.max(padL + 4, Math.min(padL + pW - 4, ox + dx));
+      const ly = Math.max(padT + 14, Math.min(padT + pH - 6, oy + dy));
+      svg += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anchor}" fill="#e5c07b" font-size="11.5" font-weight="600">${escHtml(g.optimo.label)}</text>`;
+    }
+
+    svg += `</g>`;
+
+    // Marco de ejes
+    svg += `<rect x="${padL}" y="${padT}" width="${pW}" height="${pH}" fill="none" stroke="var(--muted)" stroke-width="1.2"/>`;
+
+    // Etiquetas de ejes
+    svg += `<text x="${padL + pW / 2}" y="${H - 12}" text-anchor="middle" fill="var(--fg)" font-size="12" font-weight="600">${escHtml(g.xLabel)}</text>`;
+    svg += `<text x="16" y="${padT + pH / 2}" text-anchor="middle" fill="var(--fg)" font-size="12" font-weight="600" transform="rotate(-90 16 ${padT + pH / 2})">${escHtml(g.yLabel)}</text>`;
+
+    svg += `</svg>`;
+
+    // Leyenda HTML debajo del gráfico
+    let leg = `<div class="ej-leyenda">`;
+    if (g.region) {
+      leg += `<span class="ej-leyenda__item"><span class="ej-swatch ej-swatch--area" style="background:${g.regionColor || "rgba(139,163,126,0.28)"}"></span>Región factible</span>`;
+    }
+    g.rectas.forEach((r) => {
+      const borde = r.dash ? `border-top:2px dashed ${r.color};background:transparent;height:0;` : `background:${r.color};`;
+      leg += `<span class="ej-leyenda__item"><span class="ej-swatch" style="${borde}"></span>${escHtml(r.label)}</span>`;
+    });
+    if (g.curvasNivel) {
+      g.curvasNivel.filter((c) => c.showInLegend).forEach((c) => {
+        const borde = c.dash ? `border-top:2px dashed ${c.color};background:transparent;height:0;` : `background:${c.color};`;
+        leg += `<span class="ej-leyenda__item"><span class="ej-swatch" style="${borde}"></span>${escHtml(c.label)}</span>`;
+      });
+    }
+    if (g.optimo) {
+      leg += `<span class="ej-leyenda__item"><span class="ej-swatch ej-swatch--star" style="color:#e5c07b">★</span>${escHtml(g.optimo.label)}</span>`;
+    }
+    leg += `</div>`;
+
+    return `<div class="ej-svg-wrap">${svg}${leg}</div>`;
+  }
+
+  function renderGraficoWyndor3D() {
+    const W = 640;
+    const H = 410;
+    // Proyección isométrica de (P in [0,6], V in [0,8], Z in [0,3800])
+    const proj = (P, V, Z) => {
+      const pn = P / 6;
+      const vn = V / 8;
+      const zn = Z / 3800;
+      const x = 315 + pn * 195 - vn * 165;
+      const y = 340 - pn * 72 - vn * 82 - zn * 175;
+      return [x, y];
+    };
+    const ptStr = (arr) => arr.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" ");
+
+    let svg = `<svg class="ej-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Superficie 3D de Z = 300P + 500V">`;
+    svg += `<defs>
+      <linearGradient id="grad-wyndor-3d" x1="15%" y1="90%" x2="70%" y2="10%">
+        <stop offset="0%" stop-color="#440154" stop-opacity="0.82"/>
+        <stop offset="38%" stop-color="#31688e" stop-opacity="0.82"/>
+        <stop offset="72%" stop-color="#35b779" stop-opacity="0.85"/>
+        <stop offset="100%" stop-color="#fde725" stop-opacity="0.9"/>
+      </linearGradient>
+    </defs>`;
+
+    svg += `<text x="${W / 2}" y="22" text-anchor="middle" fill="var(--fg)" font-size="13" font-weight="600">Superficie 3D: Z = 300P + 500V sobre región factible</text>`;
+
+    // Base Z=0: grilla [0,6] x [0,8]
+    const baseCorners = [proj(0, 0, 0), proj(6, 0, 0), proj(6, 8, 0), proj(0, 8, 0)];
+    svg += `<polygon points="${ptStr(baseCorners)}" fill="var(--surface)" fill-opacity="0.55" stroke="var(--line)" stroke-width="1"/>`;
+    for (let p = 1; p <= 5; p++) {
+      const [x1, y1] = proj(p, 0, 0);
+      const [x2, y2] = proj(p, 8, 0);
+      svg += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="var(--line)" stroke-opacity="0.4" stroke-width="1"/>`;
+    }
+    for (let v = 2; v <= 6; v += 2) {
+      const [x1, y1] = proj(0, v, 0);
+      const [x2, y2] = proj(6, v, 0);
+      svg += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="var(--line)" stroke-opacity="0.4" stroke-width="1"/>`;
+    }
+
+    // Eje vertical Z desde el origen trasero (6,8,0) y frontal (0,0,0)
+    const [o0x, o0y] = proj(0, 0, 0);
+    const [p6x, p6y] = proj(6, 0, 0);
+    const [v8x, v8y] = proj(0, 8, 0);
+    const [zTopX, zTopY] = proj(0, 0, 3800);
+    svg += `<line x1="${o0x.toFixed(1)}" y1="${o0y.toFixed(1)}" x2="${zTopX.toFixed(1)}" y2="${zTopY.toFixed(1)}" stroke="var(--muted)" stroke-opacity="0.55" stroke-width="1" stroke-dasharray="3,3"/>`;
+
+    // Eje Z a la izquierda (en P=0, V=8) para leer escala claramente
+    const [zlx, zly] = proj(0, 8, 0);
+    const [zltx, zlty] = proj(0, 8, 3800);
+    svg += `<line x1="${zlx.toFixed(1)}" y1="${zly.toFixed(1)}" x2="${zltx.toFixed(1)}" y2="${zlty.toFixed(1)}" stroke="var(--muted)" stroke-width="1.2"/>`;
+    [0, 1200, 2400, 3600].forEach((zVal) => {
+      const [tx, ty] = proj(0, 8, zVal);
+      svg += `<line x1="${(tx - 4).toFixed(1)}" y1="${ty.toFixed(1)}" x2="${tx.toFixed(1)}" y2="${ty.toFixed(1)}" stroke="var(--muted)" stroke-width="1"/>`;
+      svg += `<text x="${(tx - 8).toFixed(1)}" y="${(ty + 4).toFixed(1)}" text-anchor="end" fill="var(--muted)" font-size="10.5">$${zVal}</text>`;
+    });
+    svg += `<text x="${(zltx - 10).toFixed(1)}" y="${(zlty - 10).toFixed(1)}" text-anchor="end" fill="var(--fg)" font-size="11" font-weight="600">Z ($)</text>`;
+
+    // Polígono base factible en Z=0
+    const feasBase = [
+      proj(0, 0, 0),
+      proj(4, 0, 0),
+      proj(4, 3, 0),
+      proj(2, 6, 0),
+      proj(0, 6, 0)
+    ];
+    svg += `<polygon points="${ptStr(feasBase)}" fill="rgba(139,163,126,0.25)" stroke="var(--accent)" stroke-width="1.2"/>`;
+
+    // Caras verticales traseras y delanteras del prisma factible
+    const caras = [
+      [proj(0, 6, 0), proj(2, 6, 0), proj(2, 6, 3600), proj(0, 6, 3000)],
+      [proj(2, 6, 0), proj(4, 3, 0), proj(4, 3, 2700), proj(2, 6, 3600)],
+      [proj(4, 3, 0), proj(4, 0, 0), proj(4, 0, 1200), proj(4, 3, 2700)],
+      [proj(0, 0, 0), proj(4, 0, 0), proj(4, 0, 1200), proj(0, 0, 0)],
+      [proj(0, 0, 0), proj(0, 6, 0), proj(0, 6, 3000), proj(0, 0, 0)]
+    ];
+    caras.forEach((c) => {
+      svg += `<polygon points="${ptStr(c)}" fill="#31688e" fill-opacity="0.22" stroke="var(--line)" stroke-width="0.9"/>`;
+    });
+
+    // Plano inclinado superior Z = 300P + 500V
+    const topPoly = [
+      proj(0, 0, 0),
+      proj(4, 0, 1200),
+      proj(4, 3, 2700),
+      proj(2, 6, 3600),
+      proj(0, 6, 3000)
+    ];
+    svg += `<polygon points="${ptStr(topPoly)}" fill="url(#grad-wyndor-3d)" stroke="#fde725" stroke-width="1.4"/>`;
+
+    // Curvas de nivel sobre la superficie 3D
+    const iso3d = [
+      { z: 1200, a: [4, 0], b: [0, 2.4] },
+      { z: 2400, a: [4, 2.4], b: [0, 4.8] },
+      { z: 3000, a: [3, 4.2], b: [0, 6] }
+    ];
+    iso3d.forEach((iso) => {
+      const [ax, ay] = proj(iso.a[0], iso.a[1], iso.z);
+      const [bx, by] = proj(iso.b[0], iso.b[1], iso.z);
+      svg += `<line x1="${ax.toFixed(1)}" y1="${ay.toFixed(1)}" x2="${bx.toFixed(1)}" y2="${by.toFixed(1)}" stroke="#ffffff" stroke-opacity="0.65" stroke-width="1.2" stroke-dasharray="4,3"/>`;
+    });
+
+    // Proyecciones del punto óptimo (2, 6, 3600)
+    const [optX, optY] = proj(2, 6, 3600);
+    const [optBaseX, optBaseY] = proj(2, 6, 0);
+    const [optPX, optPY] = proj(2, 0, 3600);
+    const [optVX, optVY] = proj(0, 6, 3600);
+    svg += `<line x1="${optX.toFixed(1)}" y1="${optY.toFixed(1)}" x2="${optBaseX.toFixed(1)}" y2="${optBaseY.toFixed(1)}" stroke="#e06c75" stroke-width="1.5" stroke-dasharray="4,3"/>`;
+    svg += `<line x1="${optX.toFixed(1)}" y1="${optY.toFixed(1)}" x2="${optPX.toFixed(1)}" y2="${optPY.toFixed(1)}" stroke="#e06c75" stroke-width="1.2" stroke-dasharray="3,3" stroke-opacity="0.75"/>`;
+    svg += `<line x1="${optX.toFixed(1)}" y1="${optY.toFixed(1)}" x2="${optVX.toFixed(1)}" y2="${optVY.toFixed(1)}" stroke="#e06c75" stroke-width="1.2" stroke-dasharray="3,3" stroke-opacity="0.75"/>`;
+
+    // Punto óptimo
+    svg += `<circle cx="${optX.toFixed(1)}" cy="${optY.toFixed(1)}" r="6.5" fill="#e06c75" stroke="#242120" stroke-width="1.5"/>`;
+    svg += `<text x="${(optX + 12).toFixed(1)}" y="${(optY - 6).toFixed(1)}" fill="#fde725" font-size="11.5" font-weight="600">Óptimo: (2, 6) · Z = $3.600</text>`;
+
+    // Etiquetas de ejes P y V en la base
+    [0, 2, 4, 6].forEach((p) => {
+      const [px, py] = proj(p, 0, 0);
+      svg += `<text x="${(px + 6).toFixed(1)}" y="${(py + 14).toFixed(1)}" fill="var(--muted)" font-size="10.5">${p}</text>`;
+    });
+    [2, 4, 6, 8].forEach((v) => {
+      const [vx, vy] = proj(0, v, 0);
+      svg += `<text x="${(vx - 10).toFixed(1)}" y="${(vy + 12).toFixed(1)}" text-anchor="end" fill="var(--muted)" font-size="10.5">${v}</text>`;
+    });
+    svg += `<text x="${(p6x + 12).toFixed(1)}" y="${(p6y + 22).toFixed(1)}" fill="var(--fg)" font-size="11.5" font-weight="600">P (Puertas)</text>`;
+    svg += `<text x="${(v8x - 16).toFixed(1)}" y="${(v8y + 22).toFixed(1)}" text-anchor="end" fill="var(--fg)" font-size="11.5" font-weight="600">V (Ventanas)</text>`;
+
+    svg += `</svg>`;
+    const leg = `<div class="ej-leyenda">
+      <span class="ej-leyenda__item"><span class="ej-swatch ej-swatch--area" style="background:linear-gradient(90deg,#440154,#35b779,#fde725)"></span>Plano Z = 300P + 500V</span>
+      <span class="ej-leyenda__item"><span class="ej-swatch" style="border-top:2px dashed #e06c75;background:transparent;height:0;"></span>Proyección del óptimo</span>
+      <span class="ej-leyenda__item"><span class="ej-swatch ej-swatch--star" style="color:#e06c75">●</span>Máximo: P = 2, V = 6, Z = $3.600</span>
+    </div>`;
+    return `<div class="ej-svg-wrap">${svg}${leg}</div>`;
+  }
+
+  function renderEjerciciosPy(containerId) {
+    const root = document.getElementById(containerId);
+    if (!root) return;
+
+    const ejercicios = [
+      {
+        id: "wyndor",
+        chip: "Wyndor Glass",
+        titulo: "Ejemplo Completo: Ventanas y Puertas (PuLP + 2D + 3D)",
+        tipo: "Maximización · PuLP",
+        modelo: "Max Z = 300P + 500V  |  P ≤ 4 ; 2V ≤ 12 ; 3P + 2V ≤ 18 ; P, V ≥ 0",
+        grafico: {
+          titulo: "Función Objetivo: Z = 300P + 500V (Curvas de nivel)",
+          xLabel: "P (Puertas)",
+          yLabel: "V (Ventanas)",
+          xMin: 0, xMax: 6, yMin: 0, yMax: 8,
+          xTicks: [0, 1, 2, 3, 4, 5, 6],
+          yTicks: [0, 2, 4, 6, 8],
+          region: [[0, 0], [4, 0], [4, 3], [2, 6], [0, 6]],
+          regionLabelPos: [1.8, 2.2],
+          regionColor: "rgba(139, 163, 126, 0.28)",
+          rectas: [
+            { label: "P ≤ 4", p1: [4, 0], p2: [4, 8], color: "#e06c75", dash: "6,4" },
+            { label: "2V ≤ 12", p1: [0, 6], p2: [6, 6], color: "#61afef", dash: "6,4" },
+            { label: "3P + 2V ≤ 18", p1: [0, 9], p2: [6, 0], color: "#d19a66", dash: "6,4" }
+          ],
+          curvasNivel: [
+            { label: "Z = $1200 / $2400 / $3000", p1: [0, 2.4], p2: [4, 0], color: "#abb2bf", dash: "3,3", width: 1.2, showInLegend: true },
+            { label: "Z = $2400", p1: [0, 4.8], p2: [6, 1.2], color: "#abb2bf", dash: "3,3", width: 1.2 },
+            { label: "Z = $3000", p1: [0, 6], p2: [6, 2.4], color: "#abb2bf", dash: "3,3", width: 1.2 },
+            { label: "Z = $3600 (Óptima)", p1: [0, 7.2], p2: [6, 3.6], color: "#98c379", width: 3.2, showInLegend: true },
+            { label: "Z = $4200 (Imposible)", p1: [0.667, 8], p2: [6, 4.8], color: "#e06c75", dash: "2,4", width: 1.4, showInLegend: true }
+          ],
+          vertices: [{ x: 0, y: 0 }, { x: 4, y: 0 }, { x: 4, y: 3 }, { x: 0, y: 6 }, { x: 2, y: 6 }],
+          optimo: { x: 2, y: 6, label: "Óptimo (2, 6) · $3.600" }
+        },
+        extra3D: true,
+        resultado: `<strong>Solución óptima (PuLP):</strong> P = 2, V = 6, Z = $3.600. <strong>Pendiente:</strong> −300/500 = −0,6. <strong>Tasa Marginal de Sustitución (TMS):</strong> TMS(P por V) = 1,667; TMS(V por P) = 0,600 (V es 1,67 veces más valioso que P).`,
+        codigo: `import pulp, numpy as np, matplotlib.pyplot as plt
+prob = pulp.LpProblem("Maximizar_Ganancia", pulp.LpMaximize)
+P = pulp.LpVariable("P", lowBound=0, cat="Continuous")
+V = pulp.LpVariable("V", lowBound=0, cat="Continuous")
+prob += 300*P + 500*V
+prob += P <= 4
+prob += 2*V <= 12
+prob += 3*P + 2*V <= 18
+prob.solve()
+# P_optimo = 2.0, V_optimo = 6.0, Z_optimo = 3600.0`
+      },
+      {
+        id: "c1",
+        chip: "1. Muebles",
+        titulo: "Código 1: Fábrica de Muebles",
+        tipo: "Maximización",
+        modelo: "Max Z = 400M + 200S  |  2M + S ≤ 80 (Corte) ; 4M + 3S ≤ 180 (Ensamble) ; 3M + S ≤ 120 (Acabado)",
+        grafico: {
+          titulo: "Fábrica de Muebles - Maximización de Ganancia",
+          xLabel: "Mesas (M)",
+          yLabel: "Sillas (S)",
+          xMin: 0, xMax: 60, yMin: 0, yMax: 80,
+          xTicks: [0, 10, 20, 30, 40, 50, 60],
+          yTicks: [0, 20, 40, 60, 80],
+          region: [[0, 0], [40, 0], [30, 20], [0, 60]],
+          regionLabelPos: [16, 22],
+          regionColor: "rgba(97, 175, 239, 0.24)",
+          rectas: [
+            { label: "2M + S ≤ 80 (Corte)", p1: [0, 80], p2: [40, 0], color: "#e06c75" },
+            { label: "4M + 3S ≤ 180 (Ensamble)", p1: [0, 60], p2: [45, 0], color: "#98c379" },
+            { label: "3M + S ≤ 120 (Acabado)", p1: [13.33, 80], p2: [40, 0], color: "#61afef" }
+          ],
+          vertices: [{ x: 0, y: 0 }, { x: 40, y: 0 }, { x: 0, y: 60 }, { x: 30, y: 20 }, { x: 36, y: 12, infeasible: true }],
+          extraPunto: { x: 30, y: 20, label: "Factible (30, 20) · $16.000" },
+          optimo: { x: 36, y: 12, label: "Script (36, 12) · $16.800" }
+        },
+        resultado: `<strong>Salida del script:</strong> (36, 12) → $16.800. <em>Nota:</em> el punto (36, 12) excede la restricción de corte (2·36 + 12 = 84 &gt; 80); el óptimo dentro de la región factible (confirmado en Solver) es <strong>(30, 20) → $16.000</strong>.`,
+        codigo: `M = np.linspace(0, 60, 400)
+S1 = 80 - 2*M            # 2M + S <= 80
+S2 = (180 - 4*M) / 3     # 4M + 3S <= 180
+S3 = 120 - 3*M           # 3M + S <= 120
+region = np.minimum.reduce([S1, S2, S3])
+vertices = [(0, 0), (40, 0), (0, 60), (30, 20), (36, 12)]
+# Ganancia = 400*M + 200*S`
+      },
+      {
+        id: "c2",
+        chip: "2. Granja",
+        titulo: "Código 2: Granja Agrícola",
+        tipo: "Maximización",
+        modelo: "Max Z = 300M + 500T  |  M + T ≤ 100 ha (Tierra) ; 2M + 4T ≤ 240 h (Trabajo)",
+        grafico: {
+          titulo: "Granja Agrícola - Maximización de Ganancia",
+          xLabel: "Maíz (M hectáreas)",
+          yLabel: "Trigo (T hectáreas)",
+          xMin: 0, xMax: 120, yMin: 0, yMax: 100,
+          xTicks: [0, 20, 40, 60, 80, 100, 120],
+          yTicks: [0, 20, 40, 60, 80, 100],
+          region: [[0, 0], [100, 0], [80, 20], [0, 60]],
+          regionLabelPos: [38, 22],
+          regionColor: "rgba(152, 195, 121, 0.26)",
+          rectas: [
+            { label: "M + T ≤ 100 (Tierra)", p1: [0, 100], p2: [100, 0], color: "#e06c75" },
+            { label: "2M + 4T ≤ 240 (Trabajo)", p1: [0, 60], p2: [120, 0], color: "#98c379" }
+          ],
+          vertices: [{ x: 0, y: 0 }, { x: 100, y: 0 }, { x: 0, y: 60 }, { x: 80, y: 20 }],
+          optimo: { x: 80, y: 20, label: "Óptimo (80, 20) · $34.000" }
+        },
+        resultado: `<strong>Solución óptima:</strong> 80 ha de maíz y 20 ha de trigo, ganancia máxima <strong>$34.000</strong>. Vértices evaluados: (0,0) → $0; (100,0) → $30.000; (0,60) → $30.000; (80,20) → $34.000.`,
+        codigo: `M = np.linspace(0, 120, 400)
+T1 = 100 - M             # M + T <= 100
+T2 = (240 - 2*M) / 4     # 2M + 4T <= 240
+region = np.minimum(T1, T2)
+vertices = [(0, 0), (100, 0), (0, 60), (80, 20)]
+# Óptimo: M = 80, T = 20, Z = $34000`
+      },
+      {
+        id: "c3",
+        chip: "3. Ropa",
+        titulo: "Código 3: Fábrica de Ropa",
+        tipo: "Maximización",
+        modelo: "Max Z = 25C + 40P  |  2C + 3P ≤ 120 (Tela) ; C + 2P ≤ 80 (Tiempo) ; 5C ≤ 200 (Botones)",
+        grafico: {
+          titulo: "Fábrica de Ropa - Maximización de Ganancia",
+          xLabel: "Camisas (C)",
+          yLabel: "Pantalones (P)",
+          xMin: 0, xMax: 80, yMin: 0, yMax: 60,
+          xTicks: [0, 20, 40, 60, 80],
+          yTicks: [0, 10, 20, 30, 40, 50, 60],
+          region: [[0, 0], [40, 0], [40, 13.33], [0, 40]],
+          regionLabelPos: [18, 14],
+          regionColor: "rgba(198, 120, 221, 0.22)",
+          rectas: [
+            { label: "2C + 3P ≤ 120 (Tela)", p1: [0, 40], p2: [60, 0], color: "#e06c75" },
+            { label: "C + 2P ≤ 80 (Tiempo)", p1: [0, 40], p2: [80, 0], color: "#98c379" },
+            { label: "5C ≤ 200 (Botones)", p1: [40, 0], p2: [40, 60], color: "#61afef" }
+          ],
+          vertices: [{ x: 0, y: 0 }, { x: 40, y: 0 }, { x: 0, y: 40 }, { x: 40, y: 13.33 }, { x: 40, y: 20, infeasible: true }],
+          extraPunto: { x: 0, y: 40, label: "Factible (0, 40) · $1.600" },
+          optimo: { x: 40, y: 20, label: "Script (40, 20) · $1.800" }
+        },
+        resultado: `<strong>Salida del script:</strong> (40, 20) → $1.800. <em>Nota:</em> (40, 20) excede tela (2·40 + 3·20 = 140 &gt; 120); el vértice óptimo factible (confirmado en Solver) es <strong>(0, 40) → $1.600</strong>.`,
+        codigo: `C = np.linspace(0, 80, 400)
+P1 = (120 - 2*C) / 3     # 2C + 3P <= 120
+P2 = (80 - C) / 2        # C + 2P <= 80
+C_max = 40               # 5C <= 200
+region = np.minimum(P1, P2)
+vertices = [(0, 0), (40, 0), (0, 40), (40, 13.33), (40, 20)]`
+      },
+      {
+        id: "c4",
+        chip: "4. Transporte (PL)",
+        titulo: "Código 4: Compañía de Transporte",
+        tipo: "Maximización",
+        modelo: "Max Z = 300A + 500B  |  A + 2B ≤ 20 (Conductores) ; A + B ≤ 30 (Combustible)",
+        grafico: {
+          titulo: "Compañía de Transporte - Maximización de Ganancia",
+          xLabel: "Viajes tipo A",
+          yLabel: "Viajes tipo B",
+          xMin: 0, xMax: 40, yMin: 0, yMax: 20,
+          xTicks: [0, 10, 20, 30, 40],
+          yTicks: [0, 5, 10, 15, 20],
+          region: [[0, 0], [20, 0], [0, 10]],
+          regionLabelPos: [7.5, 3.3],
+          regionColor: "rgba(229, 192, 123, 0.25)",
+          rectas: [
+            { label: "A + 2B ≤ 20 (Conductores)", p1: [0, 10], p2: [20, 0], color: "#e06c75" },
+            { label: "A + B ≤ 30 (Combustible)", p1: [10, 20], p2: [30, 0], color: "#98c379" }
+          ],
+          vertices: [{ x: 0, y: 0 }, { x: 20, y: 0 }, { x: 0, y: 10 }, { x: 30, y: 0, infeasible: true }],
+          optimo: { x: 20, y: 0, label: "Óptimo (20, 0) · $6.000" }
+        },
+        resultado: `<strong>Solución óptima:</strong> 20 viajes tipo A y 0 viajes tipo B, ganancia máxima <strong>$6.000</strong>. El punto (30, 0) queda fuera porque solo hay 20 conductores.`,
+        codigo: `A = np.linspace(0, 40, 400)
+B1 = (20 - A) / 2        # A + 2B <= 20
+B2 = 30 - A              # A + B <= 30
+vertices_factibles = [v for v in [(0,0), (20,0), (0,10), (30,0)]
+                      if v[0] + 2*v[1] <= 20 and v[0] + v[1] <= 30]
+# Óptimo: (20, 0), Z = $6000`
+      },
+      {
+        id: "c5",
+        chip: "5. Juguetes",
+        titulo: "Código 5: Fábrica de Juguetes",
+        tipo: "Maximización",
+        modelo: "Max Z = 15C + 10M  |  0,2C + 0,15M ≤ 12 kg (Plástico) ; (1/3)C + 0,5M ≤ 40 h (Tiempo) ; C + M ≤ 300",
+        grafico: {
+          titulo: "Fábrica de Juguetes - Maximización de Ganancia",
+          xLabel: "Carros (C)",
+          yLabel: "Muñecas (M)",
+          xMin: 0, xMax: 150, yMin: 0, yMax: 250,
+          xTicks: [0, 30, 60, 90, 120, 150],
+          yTicks: [0, 50, 100, 150, 200, 250],
+          region: [[0, 0], [60, 0], [0, 80]],
+          regionLabelPos: [20, 24],
+          regionColor: "rgba(209, 154, 102, 0.28)",
+          rectas: [
+            { label: "0,2C + 0,15M ≤ 12 (Plástico)", p1: [0, 80], p2: [60, 0], color: "#e06c75" },
+            { label: "(1/3)C + 0,5M ≤ 40 (Tiempo)", p1: [0, 80], p2: [120, 0], color: "#98c379" },
+            { label: "C + M ≤ 300 (Empaque)", p1: [50, 250], p2: [150, 150], color: "#61afef" }
+          ],
+          vertices: [{ x: 0, y: 0 }, { x: 60, y: 0 }, { x: 0, y: 80 }],
+          optimo: { x: 60, y: 0, label: "Óptimo (60, 0) · $900" }
+        },
+        resultado: `<strong>Solución óptima:</strong> 60 carros y 0 muñecas, ganancia máxima <strong>$900</strong> (coincide con Solver). La restricción de plástico (12 kg) limita la región antes de alcanzar las cotas de tiempo y empaque.`,
+        codigo: `M1 = (12 - 0.2*C) / 0.15       # Plástico
+M2 = (40 - (1/3)*C) / 0.5      # Tiempo
+M3 = 300 - C                   # Empaque
+# Vértices factibles: [(0, 0), (60, 0), (0, 80)]
+# Óptimo: (60, 0), Z = $900`
+      },
+      {
+        id: "c6",
+        chip: "6. Mascotas",
+        titulo: "Código 6: Alimentos para Mascotas",
+        tipo: "Minimización",
+        modelo: "Min Z = 5P + 3M  |  0,6P + 0,3M ≥ 0,55 (Proteína) ; 0,2P + 0,1M ≥ 0,35 (Grasa) ; P + M = 1 kg",
+        grafico: {
+          titulo: "Alimentos para Mascotas - Minimización de Costo",
+          xLabel: "Harina de Pescado (P kg)",
+          yLabel: "Harina de Maíz (M kg)",
+          xMin: 0, xMax: 1, yMin: 0, yMax: 1,
+          xTicks: [0, 0.2, 0.4, 0.6, 0.8, 1.0],
+          yTicks: [0, 0.2, 0.4, 0.6, 0.8, 1.0],
+          region: null,
+          rectas: [
+            { label: "P + M = 1 (Total)", p1: [0, 1], p2: [1, 0], color: "var(--fg)", width: 2 },
+            { label: "0,6P + 0,3M ≥ 0,55 (Proteína)", p1: [0.417, 1], p2: [0.917, 0], color: "#e06c75", dash: "6,4" },
+            { label: "Tramo proteína sobre P+M=1", p1: [0.833, 0.167], p2: [1, 0], color: "#61afef", width: 3.5 }
+          ],
+          vertices: [{ x: 0.833, y: 0.167 }],
+          optimo: { x: 0.833, y: 0.167, label: "Óptimo (0,83; 0,17) · $4,67/kg" }
+        },
+        resultado: `<strong>Solución calculada en el script:</strong> 0,833 kg de harina de pescado y 0,167 kg de harina de maíz, costo <strong>$4,67/kg</strong>. <em>Observación del script:</em> la restricción de grasa (≥ 0,35) resulta no satisfecha (0,183 &lt; 0,35).`,
+        codigo: `P = np.linspace(0, 1, 400)
+M_total = 1 - P
+M_proteina = (0.55 - 0.6*P) / 0.3
+M_grasa = (0.35 - 0.2*P) / 0.1
+P_optimo, M_optimo = 0.833, 0.167
+# Costo = 5*0.833 + 3*0.167 = $4.67`
+      },
+      {
+        id: "c7",
+        chip: "7. Pinturas",
+        titulo: "Código 7: Fábrica de Pinturas",
+        tipo: "Minimización",
+        modelo: "Min Z = 8B + 12P  |  B ≥ 40 L (Base mínima) ; P ≥ 64 L (Pigmento mínimo)",
+        grafico: {
+          titulo: "Fábrica de Pinturas - Minimización de Costo",
+          xLabel: "Base Blanca (B litros)",
+          yLabel: "Pigmento (P litros)",
+          xMin: 30, xMax: 70, yMin: 50, yMax: 80,
+          xTicks: [30, 40, 50, 60, 70],
+          yTicks: [50, 60, 70, 80],
+          region: [[40, 64], [70, 64], [70, 80], [40, 80]],
+          regionLabelPos: [55, 72],
+          regionColor: "rgba(152, 195, 121, 0.26)",
+          rectas: [
+            { label: "B ≥ 40 (Base mínima)", p1: [40, 50], p2: [40, 80], color: "#e06c75" },
+            { label: "P ≥ 64 (Pigmento mínimo)", p1: [30, 64], p2: [70, 64], color: "#98c379" }
+          ],
+          vertices: [{ x: 40, y: 64 }],
+          optimo: { x: 40, y: 64, label: "Óptimo (40, 64) · $1.088" }
+        },
+        resultado: `<strong>Solución óptima:</strong> 40 L de base blanca y 64 L de pigmento, costo mínimo <strong>$1.088</strong> (vértice inferior izquierdo de la región factible).`,
+        codigo: `B_min = max(40, 16)  # 40 L
+P_min = max(60, 64)  # 64 L
+costo_minimo = 8*B_min + 12*P_min  # $1088`
+      },
+      {
+        id: "c8",
+        chip: "8. Dieta",
+        titulo: "Código 8: Dieta de Mínimo Costo",
+        tipo: "Minimización",
+        modelo: "Min Z = 15X + 12Y  |  2X + 3Y ≥ 60 (Vit. A) ; X + 2Y ≥ 40 (Vit. B) ; 3X + Y ≥ 50 (Vit. C)",
+        grafico: {
+          titulo: "Dieta Mínima Costo - Programación Lineal (Minimización)",
+          xLabel: "Alimento X (kg)",
+          yLabel: "Alimento Y (kg)",
+          xMin: 0, xMax: 50, yMin: 0, yMax: 60,
+          xTicks: [0, 10, 20, 30, 40, 50],
+          yTicks: [0, 10, 20, 30, 40, 50, 60],
+          region: [[0, 50], [12, 14], [40, 0], [50, 0], [50, 60], [0, 60]],
+          regionLabelPos: [30, 38],
+          regionColor: "rgba(224, 108, 117, 0.24)",
+          rectas: [
+            { label: "2X + 3Y ≥ 60 (Vitamina A)", p1: [0, 20], p2: [30, 0], color: "#e06c75" },
+            { label: "X + 2Y ≥ 40 (Vitamina B)", p1: [0, 20], p2: [40, 0], color: "#98c379" },
+            { label: "3X + Y ≥ 50 (Vitamina C)", p1: [0, 50], p2: [16.67, 0], color: "#61afef" }
+          ],
+          vertices: [{ x: 0, y: 50 }, { x: 12, y: 14 }, { x: 40, y: 0 }, { x: 0, y: 20, infeasible: true }],
+          optimo: { x: 12, y: 14, label: "Óptimo (12, 14) · $348" }
+        },
+        resultado: `<strong>Solución óptima:</strong> 12 kg de alimento X y 14 kg de alimento Y, costo mínimo <strong>$348</strong>. Los otros vértices factibles (0, 50) y (40, 0) cuestan $600; (0, 20) no alcanza vitamina C.`,
+        codigo: `Y1 = (60 - 2*X) / 3    # Vitamina A
+Y2 = (40 - X) / 2      # Vitamina B
+Y3 = 50 - 3*X          # Vitamina C
+Y_min = np.maximum.reduce([Y1, Y2, Y3])
+# Vértice óptimo factible: (12, 14), Costo = $348`
+      },
+      {
+        id: "c9",
+        chip: "9. Transporte (Red)",
+        titulo: "Código 9: Problema de Transporte (Esquina Noroeste)",
+        tipo: "Minimización",
+        modelo: "Min Z = 4AX + 6AY + 8AZ + 6BX + 5BY + 4BZ  |  AX+AY ≤ 100 ; AY ≤ 90 ; AX ≤ 80 ; AX+AY ≥ 20",
+        grafico: {
+          titulo: "Problema de Transporte - Análisis Gráfico (AX y AY)",
+          xLabel: "AX (Fábrica A → Tienda X)",
+          yLabel: "AY (Fábrica A → Tienda Y)",
+          xMin: 0, xMax: 100, yMin: 0, yMax: 100,
+          xTicks: [0, 20, 40, 60, 80, 100],
+          yTicks: [0, 20, 40, 60, 80, 100],
+          region: [[0, 20], [0, 90], [10, 90], [80, 20], [80, 0], [20, 0]],
+          regionLabelPos: [36, 40],
+          regionColor: "rgba(152, 195, 121, 0.25)",
+          rectas: [
+            { label: "AX + AY ≤ 100 (Oferta A)", p1: [0, 100], p2: [100, 0], color: "#e06c75" },
+            { label: "AY ≤ 90 (Demanda Y)", p1: [0, 90], p2: [100, 90], color: "#98c379" },
+            { label: "AX ≤ 80 (Demanda X)", p1: [80, 0], p2: [80, 100], color: "#61afef" },
+            { label: "AX + AY ≥ 20 (BZ ≥ 0)", p1: [0, 20], p2: [20, 0], color: "#c678dd" }
+          ],
+          vertices: [{ x: 0, y: 20 }, { x: 0, y: 90 }, { x: 80, y: 20 }],
+          optimo: { x: 80, y: 20, label: "Óptimo (80, 20) · $1.110" }
+        },
+        resultado: `<strong>Solución óptima:</strong> AX = 80, AY = 20, AZ = 0, BX = 0, BY = 70, BZ = 80. Costo total mínimo: <strong>$1.110</strong>. Otros vértices: (0, 20) → $1.390; (0, 90) → $1.250.`,
+        codigo: `AY_1 = 100 - AX              # Oferta A
+AY_2 = np.full_like(AX, 90)  # Demanda Y
+AX_max = 80                  # Demanda X
+AY_4 = 20 - AX               # BZ >= 0
+# Esquina Noroeste: AX=80, AY=20, AZ=0, BX=0, BY=70, BZ=80 → $1110`
+      },
+      {
+        id: "c10",
+        chip: "10. Combustible",
+        titulo: "Código 10: Mezcla de Combustible Premium",
+        tipo: "Minimización",
+        modelo: "Min Z = 8A + 6B + 4C  |  3A + B ≥ 20.000 (Octanaje) ; 2A + B ≥ 14.285,71 (Azufre) ; A + B ≤ 10.000 ; A ≤ 5.000 ; B ≤ 8.000",
+        grafico: {
+          titulo: "Mezcla de Combustible - Minimización de Costo",
+          xLabel: "Componente A (litros)",
+          yLabel: "Componente B (litros)",
+          xMin: 0, xMax: 6000, yMin: 0, yMax: 10000,
+          xTicks: [0, 1500, 3000, 4500, 6000],
+          yTicks: [0, 2500, 5000, 7500, 10000],
+          region: null,
+          rectas: [
+            { label: "3A + B ≥ 20.000 (Octanaje)", p1: [3333.33, 10000], p2: [6000, 2000], color: "#e06c75" },
+            { label: "2A + B ≥ 14.285,71 (Azufre)", p1: [2142.86, 10000], p2: [6000, 2285.71], color: "#98c379" },
+            { label: "A + B ≤ 10.000 (Total)", p1: [0, 10000], p2: [6000, 4000], color: "#61afef" },
+            { label: "B ≤ 8.000", p1: [0, 8000], p2: [6000, 8000], color: "#d19a66" },
+            { label: "A ≤ 5.000", p1: [5000, 0], p2: [5000, 10000], color: "#c678dd" }
+          ],
+          vertices: [{ x: 5000, y: 5000 }],
+          optimo: { x: 5000, y: 5000, label: "Óptimo único (5000, 5000) · $70.000" }
+        },
+        resultado: `<strong>Solución óptima única:</strong> A = 5.000 L, B = 5.000 L, C = 0 L. Costo total: <strong>$70.000</strong> ($7,00/L). Octanaje promedio = 95,0 ≥ 95; azufre promedio = 0,450% ≤ 0,5%.`,
+        codigo: `B_octanaje = 20000 - 3*A     # 3A + B >= 20000
+B_azufre = 14285.71 - 2*A    # 2A + B >= 14285.71
+B_total = 10000 - A          # A + B <= 10000
+# Punto único factible: A = 5000, B = 5000, C = 0 → $70000`
+      }
+    ];
+
+    // Filtros superiores
+    const filtrosDiv = document.createElement("div");
+    filtrosDiv.className = "ej-filtros";
+    filtrosDiv.setAttribute("role", "tablist");
+    filtrosDiv.setAttribute("aria-label", "Filtrar ejercicios de Python");
+
+    const listaDiv = document.createElement("div");
+    listaDiv.className = "ej-lista";
+
+    const cards = [];
+    const btns = [];
+
+    function aplicarFiltro(targetId) {
+      btns.forEach((b) => b.classList.toggle("activo", b.dataset.target === targetId));
+      cards.forEach((c) => {
+        c.hidden = targetId !== "todos" && c.dataset.id !== targetId;
+      });
+    }
+
+    const btnTodos = document.createElement("button");
+    btnTodos.type = "button";
+    btnTodos.className = "ej-filtro activo";
+    btnTodos.dataset.target = "todos";
+    btnTodos.textContent = "Todos (11)";
+    btnTodos.onclick = () => aplicarFiltro("todos");
+    filtrosDiv.appendChild(btnTodos);
+    btns.push(btnTodos);
+
+    ejercicios.forEach((ej) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "ej-filtro";
+      btn.dataset.target = ej.id;
+      btn.textContent = ej.chip;
+      btn.onclick = () => aplicarFiltro(ej.id);
+      filtrosDiv.appendChild(btn);
+      btns.push(btn);
+
+      const card = document.createElement("article");
+      card.className = "ej-card";
+      card.dataset.id = ej.id;
+
+      const graficosHtml = ej.extra3D
+        ? `<div class="ej-graficos ej-graficos--doble">${renderGraficoPL2D(ej.id, ej.grafico)}${renderGraficoWyndor3D()}</div>`
+        : `<div class="ej-graficos">${renderGraficoPL2D(ej.id, ej.grafico)}</div>`;
+
+      card.innerHTML = `
+        <div class="ej-card__head">
+          <h4>${escHtml(ej.titulo)}</h4>
+          <span class="ej-badge">${escHtml(ej.tipo)}</span>
+        </div>
+        <code class="formula">${escHtml(ej.modelo)}</code>
+        ${graficosHtml}
+        <div class="ej-resultado">${ej.resultado}</div>
+        <details class="ej-codigo">
+          <summary>Ver extracto de código Python (ejercicios.py)</summary>
+          <pre><code>${escHtml(ej.codigo)}</code></pre>
+        </details>
+      `;
+
+      listaDiv.appendChild(card);
+      cards.push(card);
+    });
+
+    root.appendChild(filtrosDiv);
+    root.appendChild(listaDiv);
+  }
 })();
